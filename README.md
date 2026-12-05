@@ -67,6 +67,17 @@ See [CHANGELOG.md](CHANGELOG.md) for the full list.
   </tr>
 </table>
 
+### 🌐 Website in French and Arabic
+
+The [K-Win website](https://elomami1976.github.io/K-Win/) is now available in [Français](https://elomami1976.github.io/K-Win/fr/) and [العربية](https://elomami1976.github.io/K-Win/ar/) (right to left), with a language switcher in the top bar.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/website-fr.png" alt="K-Win website in French" width="100%"><br><sub><b>Français</b>: French page</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/website-ar.png" alt="K-Win website in Arabic, right to left" width="100%"><br><sub><b>العربية</b>: Arabic page, right to left</sub></td>
+  </tr>
+</table>
+
 > **About these screenshots:** they are real captures of K-Win 1.5, taken on the Windows 10 development computer with a developer-only, read-only preview mode. That is why the title bar says "Development UI preview" and the dashboard shows Windows 10. The released app does not include this mode and runs only on Windows 11.
 
 ## ✨ Features

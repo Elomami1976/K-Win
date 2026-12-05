@@ -1749,3 +1749,34 @@ body {
 .hero-container > * { min-width: 0; }
 .hero-visual { min-width: 0; }
 .hero-shot { max-width: 100%; }
+.screens-video { max-width: 960px; margin: 0 auto 48px; }
+.screens-video video { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); border: 1px solid var(--dark-border); box-shadow: var(--shadow-lg); background: #000; }
+.screens-video figcaption { text-align: center; margin-top: 12px; color: var(--text-secondary, #9ca3af); font-size: 0.95rem; }
+
+/* Lucide icons */
+svg.lucide { width: 1em; height: 1em; vertical-align: -0.125em; flex-shrink: 0; }
+.logo-icon, .feature-icon, .about-icon, .safety-icon { color: var(--primary-light); line-height: 1; }
+.logo-icon svg.lucide { color: var(--accent); }
+.safety-banner-icon { color: var(--red); line-height: 1; }
+.trust-item svg.lucide { color: var(--green); }
+.compat-card h4 svg.lucide, .download-note svg.lucide { vertical-align: -0.15em; }
+.btn svg.lucide { vertical-align: -0.15em; }
+
+/* Language switcher */
+.lang-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--dark-border); border-radius: 999px; }
+.lang-switch a { min-width: 32px; padding: 4px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; text-align: center; color: var(--text-muted); text-decoration: none; transition: background .2s, color .2s; }
+.lang-switch a:hover { color: #fff; }
+.lang-switch a.active { background: var(--primary); color: #fff; }
+
+/* Arabic (right to left) */
+html[lang="ar"] body, html[lang="ar"] button, html[lang="ar"] input { font-family: 'Noto Kufi Arabic', 'Inter', system-ui, sans-serif; }
+html[lang="ar"] body { line-height: 1.8; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { letter-spacing: 0; line-height: 1.5; }
+[dir="rtl"] code, [dir="rtl"] .download-hash code { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .faq-question { text-align: right; }
+[dir="rtl"] .faq-arrow { margin-left: 0; margin-right: 16px; }
+[dir="rtl"] .why-number { left: auto; right: 32px; }
+[dir="rtl"] .quick-start-list { padding-left: 0; padding-right: 24px; }
+[dir="rtl"] .skip-link { left: auto; right: 0; }
+.lang-switch a[lang="ar"] { font-size: 0.95rem; line-height: 1.2; }
+.hero-title .gradient-text { white-space: nowrap; unicode-bidi: isolate; }
