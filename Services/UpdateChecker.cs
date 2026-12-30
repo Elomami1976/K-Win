@@ -14,6 +14,10 @@ namespace KWin.Services
         public string Notes { get; init; } = string.Empty;
         public required Uri PageUrl { get; init; }
         public DateTime? PublishedUtc { get; init; }
+        /// <summary>The K-Win exe of this release; null when there is none with a published SHA-256.</summary>
+        public Uri? ExeUrl { get; init; }
+        public string? ExeSha256 { get; init; }
+        public long ExeSize { get; init; }
     }
 
     public sealed class UpdateCheckResult
@@ -26,7 +30,7 @@ namespace KWin.Services
     /// <summary>
     /// Optional update check against the official repository (off by default; only runs when the
     /// user enables it or clicks "Check now"). It only READS release metadata from the GitHub API.
-    /// It never downloads or runs anything: the user is offered the official release page.
+    /// Downloading is done by <see cref="UpdateInstaller"/>, and only after the user agrees.
     /// </summary>
     public sealed class UpdateChecker
     {
@@ -109,6 +113,7 @@ namespace KWin.Services
                         System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var dt))
                     published = dt;
 
+                var exe = FindExe(root);
                 return new ReleaseInfo
                 {
                     Tag = tag,
@@ -116,13 +121,32 @@ namespace KWin.Services
                     Name = root.TryGetProperty("name", out var n) ? n.GetString() ?? tag : tag,
                     Notes = root.TryGetProperty("body", out var b) ? b.GetString() ?? "" : "",
                     PageUrl = new Uri(url),
-                    PublishedUtc = published
+                    PublishedUtc = published,
+                    ExeUrl = exe?.Url,
+                    ExeSha256 = exe?.Sha256,
+                    ExeSize = exe?.Size ?? 0
                 };
             }
             catch
             {
                 return null;
             }
+        }
+
+        private static (Uri Url, string Sha256, long Size)? FindExe(JsonElement release)
+        {
+            if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return null;
+            foreach (var asset in assets.EnumerateArray())
+            {
+                string Text(string key) => asset.TryGetProperty(key, out var v) ? v.GetString() ?? "" : "";
+                string name = Text("name"), url = Text("browser_download_url"), digest = Text("digest");
+                if (!name.StartsWith("K-Win-", StringComparison.OrdinalIgnoreCase) ||
+                    !name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!IsOfficialReleasePage(url) || !digest.StartsWith("sha256:", StringComparison.Ordinal)) continue;
+                if (!asset.TryGetProperty("size", out var size) || !size.TryGetInt64(out long bytes) || bytes <= 0) continue;
+                return (new Uri(url), digest["sha256:".Length..], bytes);
+            }
+            return null;
         }
 
         /// <summary>Only https://github.com/Elomami1976/K-Win/releases/... is ever opened.</summary>

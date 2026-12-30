@@ -18,6 +18,7 @@ namespace KWin.UI.Pages
         public required Action ViewHistory { get; init; }
         public required Action<int> SetMonitorInterval { get; init; }
         public required Func<Task> CheckForUpdates { get; init; }
+        public required Func<Task> InstallUpdate { get; init; }
     }
 
     /// <summary>
@@ -36,6 +37,7 @@ namespace KWin.UI.Pages
         private readonly NumericUpDown _retention;
         private readonly ThemedComboBox _interval;
         private readonly CheckBox _updatesOnStart;
+        private readonly AccentButton _install;
         private readonly ThemedLabel _lastCheck;
         private bool _syncing;
 
@@ -164,6 +166,10 @@ namespace KWin.UI.Pages
             var row = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill, Margin = new Padding(0, 6, 0, 0) };
             var check = Button(Get("upd.check_now"), () => _ = _actions.CheckForUpdates());
             row.Controls.Add(check);
+            _install = Button(Get("upd.install"), () => _ = _actions.InstallUpdate());
+            _install.Secondary = false;
+            _install.Visible = false; // shown once a check finds a newer version
+            row.Controls.Add(_install);
             _lastCheck = new ThemedLabel { AutoSize = true, AutoEllipsis = false, Role = TextRole.Muted, Font = UiFonts.Regular(9.5f), Margin = new Padding(4, 8, 0, 0) };
             row.Controls.Add(_lastCheck);
             uBody.Controls.Add(row, 0, 1);
@@ -217,6 +223,8 @@ namespace KWin.UI.Pages
             b.Click += (s, e) => onClick();
             return b;
         }
+
+        public void ShowInstallButton(bool available) => _install.Visible = available;
 
         /// <summary>Updates the controls from the saved settings (e.g. after the theme changed in the top bar).</summary>
         public void SyncFromSettings()

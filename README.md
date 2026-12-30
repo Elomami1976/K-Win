@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 <p align="center">
-  <img src="https://elomami1976.github.io/K-Win/assets/og-image.png" alt="K-win Windows 11 Optimization Tool" width="600">
+  <img src="docs/assets/kwin-2027.png" alt="K-win Windows 11 Optimization Tool" width="600">
 </p>
 
 A safe, transparent Windows 11 optimization tool focused on performance, privacy, and cleanup.
@@ -33,7 +33,7 @@ Get-FileHash .\K-Win-1.5.0.exe -Algorithm SHA256
 - **Safer changes:** verified registry backups, read-back verification, precise rollback, junction-safe cleanup. Settings managed by your organization or by local Group Policy are shown read-only.
 - **Startup Manager** with Task Manager-compatible enable/disable (nothing is deleted).
 - **English, Français and العربية** (full right-to-left layout).
-- **Optional update check** (off by default; reads only GitHub's public release information and never downloads anything).
+- **Optional update check** (off by default; reads only GitHub's public release information).
 
 See [CHANGELOG.md](CHANGELOG.md) for the full list.
 

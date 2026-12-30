@@ -21,6 +21,7 @@ namespace KWin.UI
         public PreviewDialog(string title, List<string> changes, string? warningText = null)
         {
             // Form setup
+            Icon = KWin.Controls.AppIcon.Load();
             Text = Get("preview.title", title);
             Size = new Size(600, 450);
             MinimumSize = new Size(500, 350);

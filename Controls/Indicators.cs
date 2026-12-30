@@ -151,7 +151,17 @@ namespace KWin.Controls
         }
     }
 
-    /// <summary>The original K-Win wordmark: yellow "K", blue "-Win", plus a version badge.</summary>
+    /// <summary>The embedded K-Win icon, at the frame closest to the requested size.</summary>
+    public static class AppIcon
+    {
+        public static Icon Load(int size = 32)
+        {
+            using var stream = typeof(AppIcon).Assembly.GetManifestResourceStream("KWin.AppIcon.ico")!;
+            return new Icon(stream, size, size);
+        }
+    }
+
+    /// <summary>The K-Win logo: Orbit Core mark, yellow "K", blue "-Win", plus a version badge.</summary>
     public class LogoControl : Control, IThemedControl
     {
         private ThemePalette _p = ThemeManager.Current;
@@ -174,7 +184,7 @@ namespace KWin.Controls
             var g = e.Graphics;
             g.Clear(Parent?.BackColor ?? _p.Sidebar);
             Draw.Smooth(g);
-            var font = UiFonts.Bold(26f);
+            var font = UiFonts.Bold(22f);
             var badgeFont = UiFonts.Semibold(10f);
             const TextFormatFlags f = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
 
@@ -183,9 +193,20 @@ namespace KWin.Controls
             Size bt = TextRenderer.MeasureText(g, Badge, badgeFont, Size.Empty, f);
             int badgeW = bt.Width + Draw.S(this, 10), badgeH = bt.Height + Draw.S(this, 4);
             int gap = Draw.S(this, 6);
-            int total = k.Width + win.Width + gap + badgeW;
+            int mark = Draw.S(this, 40);
+            int total = mark + gap + k.Width + win.Width + gap + badgeW;
             int x = Math.Max(0, (Width - total) / 2);
             int y = Math.Max(0, (Height - k.Height) / 2);
+
+            // White tile behind the mark: its navy core would disappear on the dark sidebar.
+            var tile = new Rectangle(x, (Height - mark) / 2, mark, mark);
+            using (var path = Draw.Rounded(tile, Draw.S(this, 9)))
+            using (var fill = new SolidBrush(Color.FromArgb(0xF8, 0xFA, 0xFF)))
+                g.FillPath(fill, path);
+            using (var icon = AppIcon.Load(mark))
+            using (var bitmap = icon.ToBitmap())
+                g.DrawImage(bitmap, tile);
+            x += mark + gap;
 
             // The wordmark is a brand name and is always drawn left-to-right.
             TextRenderer.DrawText(g, "K", font, new Point(x, y), _p.LogoYellow, f);

@@ -60,6 +60,7 @@ namespace KWin.UI
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
 
+            Icon = KWin.Controls.AppIcon.Load();
             Text = DevMode.IsUiPreview ? $"{Get("app.title")} — {Get("dev.preview_title")}" : Get("app.title");
             Font = UiFonts.Regular(9.5f);
             var work = Screen.FromPoint(Cursor.Position).WorkingArea;
@@ -403,6 +404,7 @@ namespace KWin.UI
                 OpenBackups = () => OpenFolder(_safety.BackupDirectory),
                 ViewHistory = ShowHistory,
                 CheckForUpdates = () => CheckForUpdatesAsync(userInitiated: true),
+                InstallUpdate = InstallUpdateAsync,
                 SetMonitorInterval = seconds =>
                 {
                     _settingsService.Current.MonitorIntervalSeconds = SystemMonitorService.NormalizeInterval(seconds);
@@ -430,6 +432,7 @@ namespace KWin.UI
                 (Get("tools.tweaks"), new TweaksPage(CreateSettingActions())),
                 (Get("tools.apps"), BuildAppsSection()),
                 (Get("tools.ram"), BuildMemorySection(CreateSettingActions())),
+                (Get("tools.large"), BuildLargeFilesSection()),
             };
             var buttons = new List<NavButton>();
             for (int i = 0; i < sections.Length; i++)
@@ -664,13 +667,15 @@ namespace KWin.UI
             base.OnShown(e);
             _monitor.Start();
             UpdateMonitoring();
+            if (Environment.ProcessPath is string exe)
+                _ = UpdateInstaller.RemoveOldVersionAsync(exe);
             if (_settingsService.Current.CheckUpdatesOnStart)
                 _ = CheckForUpdatesAsync(userInitiated: false);
         }
 
         /// <summary>
-        /// Optional update check (GitHub release metadata only). Never downloads or runs anything;
-        /// offers to open the official release page. Silent at startup unless an update exists.
+        /// Optional update check (GitHub release metadata only). Downloads nothing unless the user
+        /// agrees to update. Silent at startup unless an update exists.
         /// </summary>
         private async Task CheckForUpdatesAsync(bool userInitiated)
         {
@@ -692,6 +697,8 @@ namespace KWin.UI
             }
 
             var r = result.Data!;
+            _availableUpdate = r.UpdateAvailable ? r.Latest : null;
+            _settingsPage?.ShowInstallButton(_availableUpdate != null);
             if (!r.UpdateAvailable)
             {
                 if (userInitiated)
@@ -707,14 +714,51 @@ namespace KWin.UI
             string notes = latest.Notes.Length > 1500 ? latest.Notes[..1500] + "…" : latest.Notes;
             string text = Get("upd.available", latest.Tag, r.Current,
                 latest.PublishedUtc?.ToLocalTime().ToString("d", Loc.Culture) ?? "—") +
-                Environment.NewLine + Environment.NewLine + notes + Environment.NewLine + Environment.NewLine + Get("upd.open_question");
+                Environment.NewLine + Environment.NewLine + notes + Environment.NewLine + Environment.NewLine + Get(latest.ExeUrl != null ? "upd.install_question" : "upd.open_question");
             SetStatus(Get("upd.available_short", latest.Tag), false);
-            if (MessageBox.Show(this, text, Get("upd.title"), MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes
-                && UpdateChecker.IsOfficialReleasePage(latest.PageUrl.ToString()))
+            if (MessageBox.Show(this, text, Get("upd.title"), MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes)
+                return;
+            if (latest.ExeUrl != null) await InstallUpdateAsync();
+            else OpenReleasePage(latest);
+        }
+
+        private ReleaseInfo? _availableUpdate;
+        private bool _installing;
+
+        /// <summary>Downloads the new version, swaps the exe and restarts K-Win.</summary>
+        private async Task InstallUpdateAsync()
+        {
+            if (_availableUpdate is not ReleaseInfo latest || _installing) return;
+            if (DevMode.IsUiPreview) { ShowDevPreviewBlocked(Get("upd.install")); return; }
+
+            _installing = true;
+            try
             {
-                try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(latest.PageUrl.ToString()) { UseShellExecute = true })?.Dispose(); }
-                catch (Exception ex) { SetStatus(Get("failed", ex.Message), true); }
+                string exe = Environment.ProcessPath ?? "";
+                // Built before the swap: nothing new should have to load from the exe afterwards.
+                var restart = new System.Diagnostics.ProcessStartInfo(exe) { UseShellExecute = true };
+                var progress = new Progress<int>(p => SetStatus(Get("upd.downloading", latest.Tag, p), false));
+                var done = await new UpdateInstaller().DownloadAndReplaceAsync(latest, exe, progress);
+                if (done.Success)
+                {
+                    System.Diagnostics.Process.Start(restart)?.Dispose();
+                    Environment.Exit(0);
+                }
+
+                SetStatus(Get("upd.failed_short"), true);
+                if (MessageBox.Show(this, Get("upd.install_failed", done.ErrorMessage ?? ""), Get("upd.title"),
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                    OpenReleasePage(latest);
             }
+            catch (Exception ex) { SetStatus(Get("failed", ex.Message), true); }
+            finally { _installing = false; }
+        }
+
+        private void OpenReleasePage(ReleaseInfo release)
+        {
+            if (!UpdateChecker.IsOfficialReleasePage(release.PageUrl.ToString())) return;
+            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(release.PageUrl.ToString()) { UseShellExecute = true })?.Dispose(); }
+            catch (Exception ex) { SetStatus(Get("failed", ex.Message), true); }
         }
 
         /// <summary>

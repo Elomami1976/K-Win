@@ -29,7 +29,7 @@ namespace KWin.Utils
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                 "K-win", "logs");
             Directory.CreateDirectory(_logDirectory);
-            EnsureWriter();
+            // The file is opened on the first write: another K-Win may still be holding it.
         }
 
         /// <summary>Gets the full path to today's log file.</summary>
@@ -165,11 +165,12 @@ namespace KWin.Utils
             if (_currentDate == today && _writer != null) return;
 
             _writer?.Dispose();
-            _currentDate = today;
+            _writer = null;
 
             string path = Path.Combine(_logDirectory, $"kwin_{today}.log");
             var stream = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.Read);
             _writer = new StreamWriter(stream) { AutoFlush = false };
+            _currentDate = today;
         }
 
         public void Dispose()

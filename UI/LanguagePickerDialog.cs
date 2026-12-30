@@ -15,6 +15,7 @@ namespace KWin.UI
 
         public LanguagePickerDialog()
         {
+            Icon = KWin.Controls.AppIcon.Load();
             Text = "K-win — Language · Langue · اللغة";
             Size = new Size(480, 420);
             StartPosition = FormStartPosition.CenterScreen;

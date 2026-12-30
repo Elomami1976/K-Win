@@ -7,6 +7,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
+    <ApplicationIcon>K-Win-Orbit-Core.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RootNamespace>KWin</RootNamespace>
     <AssemblyName>K-win</AssemblyName>
@@ -37,6 +38,11 @@
     <NeutralLanguage>en</NeutralLanguage>
     <SatelliteResourceLanguages>fr;ar</SatelliteResourceLanguages>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Same file as the exe icon, embedded so the windows can load it at any size. -->
+    <EmbeddedResource Include="K-Win-Orbit-Core.ico" LogicalName="KWin.AppIcon.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="System.Management" Version="8.0.0" />

@@ -3049,7 +3049,7 @@ Check</value>
     <value>Never checked</value>
   </data>
   <data name="upd.note" xml:space="preserve">
-    <value>K-win only reads the public release information of github.com/Elomami1976/K-Win. It never downloads or installs anything; you decide whether to open the release page.</value>
+    <value>K-win reads the public release information of github.com/Elomami1976/K-Win. It downloads and installs a new version only when you say so, after checking the file against its published SHA-256.</value>
   </data>
   <data name="upd.failed" xml:space="preserve">
     <value>The update check did not work: {0}</value>
@@ -3071,5 +3071,76 @@ Check</value>
   </data>
   <data name="upd.open_question" xml:space="preserve">
     <value>Open the official release page on GitHub?</value>
+  </data>
+  <data name="tools.large" xml:space="preserve">
+    <value>Large files</value>
+  </data>
+  <data name="large.choose" xml:space="preserve">
+    <value>Choose folder…</value>
+  </data>
+  <data name="large.scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="large.col_modified" xml:space="preserve">
+    <value>Modified</value>
+  </data>
+  <data name="large.col_location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="large.open" xml:space="preserve">
+    <value>Open location</value>
+  </data>
+  <data name="large.recycle" xml:space="preserve">
+    <value>Move to Recycle Bin</value>
+  </data>
+  <data name="large.note" xml:space="preserve">
+    <value>Only files you tick are removed. Windows, program and system files cannot be ticked. Links, including some cloud-synced folders, are skipped. Double-click a folder to look inside it.</value>
+  </data>
+  <data name="large.scanning" xml:space="preserve">
+    <value>Scanning… {0} files checked</value>
+  </data>
+  <data name="large.found" xml:space="preserve">
+    <value>{0} items found</value>
+  </data>
+  <data name="large.cancelled" xml:space="preserve">
+    <value>Scan cancelled.</value>
+  </data>
+  <data name="large.none_ticked" xml:space="preserve">
+    <value>Tick the files you want to remove first.</value>
+  </data>
+  <data name="large.op_name" xml:space="preserve">
+    <value>Remove large files</value>
+  </data>
+  <data name="large.confirm" xml:space="preserve">
+    <value>Move these {0} file(s) to the Recycle Bin?</value>
+  </data>
+  <data name="large.changed" xml:space="preserve">
+    <value>the file changed or is no longer safe to remove</value>
+  </data>
+  <data name="large.done" xml:space="preserve">
+    <value>{0} moved to the Recycle Bin, {1} failed</value>
+  </data>
+  <data name="large.type_file" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="large.type_folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="large.type_protected" xml:space="preserve">
+    <value>Protected</value>
+  </data>
+  <data name="upd.install" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="upd.install_question" xml:space="preserve">
+    <value>Download and install it now? K-win will restart.</value>
+  </data>
+  <data name="upd.downloading" xml:space="preserve">
+    <value>Downloading {0}… {1}%</value>
+  </data>
+  <data name="upd.install_failed" xml:space="preserve">
+    <value>The update was not installed, and your current version is unchanged: {0}
+
+Open the release page to download it yourself?</value>
   </data>
 </root>

@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0078D4"/>
-      <stop offset="100%" stop-color="#00B4D8"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#fff">K</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="K-Win Orbit Core">
+  <title>K-Win Orbit Core</title>
+  <rect width="1024" height="1024" rx="225" fill="#F8FAFF"/>
+  <g fill="none" stroke-width="108" stroke-linecap="round">
+    <path d="M 222.588 653.156 A 322 322 0 0 1 692.060 245.050" stroke="#08BFAE"/>
+    <path d="M 801.412 370.844 A 322 322 0 0 1 331.940 778.950" stroke="#1778EE"/>
+  </g>
+  <rect x="373" y="373" width="278" height="278" rx="48" transform="rotate(45 512 512)" fill="#273B94"/>
 </svg>

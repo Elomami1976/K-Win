@@ -3049,7 +3049,7 @@
     <value>لم يتم التحقق أبداً</value>
   </data>
   <data name="upd.note" xml:space="preserve">
-    <value>يقرأ K-win فقط معلومات الإصدارات العامة من github.com/Elomami1976/K-Win. لا ينزّل أو يثبّت أي شيء أبداً؛ وأنت من يقرر فتح صفحة الإصدار.</value>
+    <value>يقرأ K-win معلومات الإصدارات العامة من github.com/Elomami1976/K-Win. ولا ينزّل إصدارًا جديدًا أو يثبّته إلا بموافقتك، بعد مطابقة الملف مع بصمة SHA-256 المنشورة.</value>
   </data>
   <data name="upd.failed" xml:space="preserve">
     <value>لم ينجح التحقق من التحديثات: {0}</value>
@@ -3071,5 +3071,76 @@
   </data>
   <data name="upd.open_question" xml:space="preserve">
     <value>هل تريد فتح صفحة الإصدار الرسمية على GitHub؟</value>
+  </data>
+  <data name="tools.large" xml:space="preserve">
+    <value>الملفات الكبيرة</value>
+  </data>
+  <data name="large.choose" xml:space="preserve">
+    <value>اختيار مجلد…</value>
+  </data>
+  <data name="large.scan" xml:space="preserve">
+    <value>فحص</value>
+  </data>
+  <data name="large.col_modified" xml:space="preserve">
+    <value>تاريخ التعديل</value>
+  </data>
+  <data name="large.col_location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="large.open" xml:space="preserve">
+    <value>فتح الموقع</value>
+  </data>
+  <data name="large.recycle" xml:space="preserve">
+    <value>نقل إلى سلة المحذوفات</value>
+  </data>
+  <data name="large.note" xml:space="preserve">
+    <value>تُحذف الملفات التي تحددها فقط. لا يمكن تحديد ملفات Windows والبرامج والنظام. يتم تخطي الروابط، ومنها بعض المجلدات المتزامنة سحابيًا. انقر نقرًا مزدوجًا على مجلد لعرض محتواه.</value>
+  </data>
+  <data name="large.scanning" xml:space="preserve">
+    <value>جارٍ الفحص… تم التحقق من {0} ملف</value>
+  </data>
+  <data name="large.found" xml:space="preserve">
+    <value>تم العثور على {0} عنصر</value>
+  </data>
+  <data name="large.cancelled" xml:space="preserve">
+    <value>تم إلغاء الفحص.</value>
+  </data>
+  <data name="large.none_ticked" xml:space="preserve">
+    <value>حدد أولًا الملفات التي تريد حذفها.</value>
+  </data>
+  <data name="large.op_name" xml:space="preserve">
+    <value>حذف الملفات الكبيرة</value>
+  </data>
+  <data name="large.confirm" xml:space="preserve">
+    <value>هل تريد نقل هذه الملفات ({0}) إلى سلة المحذوفات؟</value>
+  </data>
+  <data name="large.changed" xml:space="preserve">
+    <value>تغيّر الملف أو لم يعد حذفه آمنًا</value>
+  </data>
+  <data name="large.done" xml:space="preserve">
+    <value>تم نقل {0} إلى سلة المحذوفات، وفشل {1}</value>
+  </data>
+  <data name="large.type_file" xml:space="preserve">
+    <value>ملف</value>
+  </data>
+  <data name="large.type_folder" xml:space="preserve">
+    <value>مجلد</value>
+  </data>
+  <data name="large.type_protected" xml:space="preserve">
+    <value>محمي</value>
+  </data>
+  <data name="upd.install" xml:space="preserve">
+    <value>التحديث الآن</value>
+  </data>
+  <data name="upd.install_question" xml:space="preserve">
+    <value>هل تريد تنزيله وتثبيته الآن؟ سيُعاد تشغيل K-win.</value>
+  </data>
+  <data name="upd.downloading" xml:space="preserve">
+    <value>جارٍ تنزيل {0}… {1}%</value>
+  </data>
+  <data name="upd.install_failed" xml:space="preserve">
+    <value>لم يتم تثبيت التحديث، وإصدارك الحالي لم يتغير: {0}
+
+هل تريد فتح صفحة الإصدار لتنزيله بنفسك؟</value>
   </data>
 </root>

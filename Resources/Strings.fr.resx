@@ -3049,7 +3049,7 @@ du système</value>
     <value>Jamais vérifié</value>
   </data>
   <data name="upd.note" xml:space="preserve">
-    <value>K-win lit seulement les informations publiques des versions de github.com/Elomami1976/K-Win. Il ne télécharge ni n'installe jamais rien ; vous décidez d'ouvrir ou non la page de la version.</value>
+    <value>K-win lit les informations publiques de version de github.com/Elomami1976/K-Win. Il ne télécharge et n’installe une nouvelle version que si vous le demandez, après avoir vérifié le fichier avec son SHA-256 publié.</value>
   </data>
   <data name="upd.failed" xml:space="preserve">
     <value>La vérification des mises à jour n'a pas fonctionné : {0}</value>
@@ -3071,5 +3071,76 @@ du système</value>
   </data>
   <data name="upd.open_question" xml:space="preserve">
     <value>Ouvrir la page officielle de la version sur GitHub ?</value>
+  </data>
+  <data name="tools.large" xml:space="preserve">
+    <value>Gros fichiers</value>
+  </data>
+  <data name="large.choose" xml:space="preserve">
+    <value>Choisir un dossier…</value>
+  </data>
+  <data name="large.scan" xml:space="preserve">
+    <value>Analyser</value>
+  </data>
+  <data name="large.col_modified" xml:space="preserve">
+    <value>Modifié le</value>
+  </data>
+  <data name="large.col_location" xml:space="preserve">
+    <value>Emplacement</value>
+  </data>
+  <data name="large.open" xml:space="preserve">
+    <value>Ouvrir l’emplacement</value>
+  </data>
+  <data name="large.recycle" xml:space="preserve">
+    <value>Mettre à la Corbeille</value>
+  </data>
+  <data name="large.note" xml:space="preserve">
+    <value>Seuls les fichiers cochés sont supprimés. Les fichiers de Windows, des programmes et du système ne peuvent pas être cochés. Les liens, dont certains dossiers synchronisés dans le cloud, sont ignorés. Double-cliquez sur un dossier pour voir son contenu.</value>
+  </data>
+  <data name="large.scanning" xml:space="preserve">
+    <value>Analyse… {0} fichiers vérifiés</value>
+  </data>
+  <data name="large.found" xml:space="preserve">
+    <value>{0} éléments trouvés</value>
+  </data>
+  <data name="large.cancelled" xml:space="preserve">
+    <value>Analyse annulée.</value>
+  </data>
+  <data name="large.none_ticked" xml:space="preserve">
+    <value>Cochez d’abord les fichiers à supprimer.</value>
+  </data>
+  <data name="large.op_name" xml:space="preserve">
+    <value>Suppression de gros fichiers</value>
+  </data>
+  <data name="large.confirm" xml:space="preserve">
+    <value>Mettre ces {0} fichier(s) à la Corbeille ?</value>
+  </data>
+  <data name="large.changed" xml:space="preserve">
+    <value>le fichier a changé ou ne peut plus être supprimé sans risque</value>
+  </data>
+  <data name="large.done" xml:space="preserve">
+    <value>{0} mis à la Corbeille, {1} échec(s)</value>
+  </data>
+  <data name="large.type_file" xml:space="preserve">
+    <value>Fichier</value>
+  </data>
+  <data name="large.type_folder" xml:space="preserve">
+    <value>Dossier</value>
+  </data>
+  <data name="large.type_protected" xml:space="preserve">
+    <value>Protégé</value>
+  </data>
+  <data name="upd.install" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="upd.install_question" xml:space="preserve">
+    <value>La télécharger et l’installer maintenant ? K-win redémarrera.</value>
+  </data>
+  <data name="upd.downloading" xml:space="preserve">
+    <value>Téléchargement de {0}… {1} %</value>
+  </data>
+  <data name="upd.install_failed" xml:space="preserve">
+    <value>La mise à jour n’a pas été installée et votre version actuelle est inchangée : {0}
+
+Ouvrir la page de la version pour la télécharger vous-même ?</value>
   </data>
 </root>

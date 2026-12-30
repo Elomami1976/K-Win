@@ -28,6 +28,7 @@ namespace KWin.UI
             _undoText = undoText;
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
+            Icon = AppIcon.Load();
             Text = title;
             Size = new Size(1000, 640);
             MinimumSize = new Size(760, 480);
