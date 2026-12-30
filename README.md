@@ -1,4 +1,4 @@
-# K-Win 1.5 Enhanced Edition — Windows 11 Optimization Tool
+# K-Win 1.6 Enhanced Edition — Windows 11 Optimization Tool
 
 ![Windows 11](https://img.shields.io/badge/Windows-11-blue?logo=windows)
 ![.NET 8](https://img.shields.io/badge/.NET-8-purple)
@@ -14,17 +14,23 @@ Built with C# and .NET 8 Windows Forms.
 
 ## 📥 Download
 
-[![Download K-Win 1.5.0](https://img.shields.io/badge/Download-K--Win%20v1.5.0-blue)](https://github.com/Elomami1976/K-Win/releases/tag/v1.5.0)
+[![Download K-Win 1.6.0](https://img.shields.io/badge/Download-K--Win%20v1.6.0-blue)](https://github.com/Elomami1976/K-Win/releases/tag/v1.6.0)
 
-**[⬇️ Download K-Win v1.5.0](https://github.com/Elomami1976/K-Win/releases/tag/v1.5.0)**: one portable file, `K-Win-1.5.0.exe` (Windows x64, self-contained, nothing to install). Each release lists the file's SHA-256 checksum so you can verify the download:
+**[⬇️ Download K-Win v1.6.0](https://github.com/Elomami1976/K-Win/releases/tag/v1.6.0)**: one portable file, `K-Win-1.6.0.exe` (Windows x64, self-contained, nothing to install). Each release lists the file's SHA-256 checksum so you can verify the download:
 
 ```powershell
-Get-FileHash .\K-Win-1.5.0.exe -Algorithm SHA256
+Get-FileHash .\K-Win-1.6.0.exe -Algorithm SHA256
 ```
 
 > **⚠️ Windows SmartScreen notice:** the app is not code-signed, so Windows may show **"Windows protected your PC"**. This is not a virus detection. Click **More info** → **Run anyway**, or right-click the file → **Properties** → **Unblock**. K-Win is open source, so you can review or build the code yourself.
 
-## 🆕 What's new in 1.5 Enhanced Edition
+## 🆕 What's new in 1.6
+
+- **Large files:** see what is filling your disk and move ticked files to the Recycle Bin (Tools).
+- **Update from inside the app:** Settings > Updates > **Update now**.
+- **New logo and icon.**
+
+## What's new in 1.5 Enhanced Edition
 
 - **New interface:** sidebar navigation, a dashboard with live CPU / memory / disk / GPU monitoring, dark and light themes.
 - **Optimize Now:** analyzes your real settings, groups recommendations by risk, pre-selects only low-risk items, previews every change and applies them one by one with a single undo.
@@ -117,11 +123,11 @@ For technical details, see [SAFETY.md](SAFETY.md).
 
 ## ⚠️ Windows 11 testing status
 
-K-Win 1.5 was built and tested on **Windows 10 (build 19045)** with 168 automated tests and the read-only preview. **It has not yet been validated on Windows 11** (real PC or virtual machine), and not at 125% / 150% display scaling. The manual test plan is in [WINDOWS11_VALIDATION_CHECKLIST.md](WINDOWS11_VALIDATION_CHECKLIST.md). Create a restore point or VM snapshot before trying it, and please report problems in [Issues](https://github.com/Elomami1976/K-Win/issues).
+K-Win 1.6 was built and tested on **Windows 10 (build 19045)** with 177 automated tests and the read-only preview. **It has not yet been validated on Windows 11** (real PC or virtual machine), and not at 125% / 150% display scaling. The manual test plan is in [WINDOWS11_VALIDATION_CHECKLIST.md](WINDOWS11_VALIDATION_CHECKLIST.md). Create a restore point or VM snapshot before trying it, and please report problems in [Issues](https://github.com/Elomami1976/K-Win/issues).
 
 ## 🚀 Getting Started
 
-1. Download `K-Win-1.5.0.exe` from the latest release.
+1. Download `K-Win-1.6.0.exe` from the latest release.
 2. Double-click it. No administrator prompt appears; pick your language.
 3. Use **Optimize Now** on the dashboard, or change individual settings on each page.
 4. Review the preview and confirm. When a change needs administrator rights, K-Win offers to restart elevated.
@@ -169,7 +175,7 @@ Trimming is not used: Windows Forms does not support it.
 
 ## 🧪 Testing
 
-168 automated tests (`dotnet test Tests/KWin.Tests`) cover registry rollback, cleanup safety, recommendations, history, the update checker and translations. Manual Windows 11 testing: [WINDOWS11_VALIDATION_CHECKLIST.md](WINDOWS11_VALIDATION_CHECKLIST.md).
+177 automated tests (`dotnet test Tests/KWin.Tests`) cover registry rollback, cleanup safety, recommendations, history, the update checker and translations. Manual Windows 11 testing: [WINDOWS11_VALIDATION_CHECKLIST.md](WINDOWS11_VALIDATION_CHECKLIST.md).
 
 See `TESTING.md` for a full validation checklist.
 

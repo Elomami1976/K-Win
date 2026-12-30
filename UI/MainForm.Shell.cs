@@ -245,7 +245,7 @@ namespace KWin.UI
             // The brand text also appears in the sidebar; hide it here when space is short
             // (long French/Arabic labels at 1366 px), so the status message keeps room.
             bar.Resize += (s, e) => _statusBrand.Visible = bar.Width >= Draw.S(bar, 1060);
-            string[] parts = { "K-Win 1.5", Get("shell.edition"), Get("shell.mit_license") };
+            string[] parts = { $"K-Win {AppIcon.ShortVersion}", Get("shell.edition"), Get("shell.mit_license") };
             for (int i = 0; i < parts.Length; i++)
             {
                 if (i > 0) left.Controls.Add(StatusText("|", TextRole.Muted));

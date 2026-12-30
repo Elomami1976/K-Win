@@ -2,6 +2,18 @@
 
 All notable changes to K-Win are listed here.
 
+## [1.6.0] — 2026-12-30
+
+### Added
+- **Large files** (Tools): lists the biggest files and folders; ticked files go to the Recycle Bin. Windows, program and system files cannot be ticked.
+- **Update now** (Settings > Updates): downloads the new release, checks its size and SHA-256, replaces the exe and restarts.
+
+### Changed
+- New Orbit Core logo and icon, in the app and on the website.
+
+### Fixed
+- A second running copy of K-Win no longer fails because the log file is in use.
+
 ## [1.5.0] — Enhanced Edition — 2026-10-29
 
 ### Added

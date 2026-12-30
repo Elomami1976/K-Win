@@ -154,6 +154,9 @@ namespace KWin.Controls
     /// <summary>The embedded K-Win icon, at the frame closest to the requested size.</summary>
     public static class AppIcon
     {
+        /// <summary>"1.6" for version 1.6.0.</summary>
+        public static string ShortVersion { get; } = typeof(AppIcon).Assembly.GetName().Version!.ToString(2);
+
         public static Icon Load(int size = 32)
         {
             using var stream = typeof(AppIcon).Assembly.GetManifestResourceStream("KWin.AppIcon.ico")!;
@@ -166,7 +169,7 @@ namespace KWin.Controls
     {
         private ThemePalette _p = ThemeManager.Current;
 
-        public string Badge { get; set; } = "1.5";
+        public string Badge { get; set; } = AppIcon.ShortVersion;
 
         public LogoControl()
         {
